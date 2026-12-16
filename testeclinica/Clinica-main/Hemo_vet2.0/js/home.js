@@ -19,7 +19,7 @@ function renderHomeStats() {
         : clinicsData.map(c => c.name);
 
     if (names.length === 0) {
-        partners.innerHTML = `<div class="partners__fallback"><img src="assets/logo-clinica.png" alt=""><span>UNINASSAU · Medicina Veterinária CG</span></div>`;
+        partners.innerHTML = `<div class="partners__fallback"><img src="assets/logo-clinica.png" alt=""><span>Hemobank Vet · UNINASSAU CG</span></div>`;
         return;
     }
     partners.innerHTML = names.map(name => `<span class="chip">${escapeHtml(name)}</span>`).join('');
