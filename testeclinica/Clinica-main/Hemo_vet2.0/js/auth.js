@@ -47,17 +47,17 @@ function openLoginModalForRole(role) {
     const titleEl = document.getElementById('login-modal-title');
     const emailInput = document.getElementById('login-email');
     if (role === 'tutor') {
-        titleEl.innerText = 'Entrar como Tutor';
+        titleEl.innerText = 'Entrar como Tutor · Hemobank Vet';
         emailInput.type = 'email';
         emailInput.placeholder = 'seu.email@exemplo.com';
     }
     if (role === 'admin') {
-        titleEl.innerText = 'Entrar como Coordenação / Médico Veterinário';
+        titleEl.innerText = 'Entrar como Coordenação / Médico Veterinário · Hemobank Vet';
         emailInput.type = 'text';
         emailInput.placeholder = 'ygorsempreuninassau ou ygorsenpreuninassau.edu.br';
     }
     if (role === 'clinic') {
-        titleEl.innerText = 'Entrar como Clínica Parceira';
+        titleEl.innerText = 'Entrar como Clínica Parceira · Hemobank Vet';
         emailInput.type = 'email';
         emailInput.placeholder = 'contato@clinica.com';
     }
@@ -88,13 +88,13 @@ async function handleLogin(e) {
         await syncAllDataFromServer();
 
         if (currentUser.role === 'tutor') {
-            showToast('Login realizado como Tutor!');
+            showToast('Login realizado como Tutor no Hemobank Vet!');
             switchTab('tutor-area');
         } else if (currentUser.role === 'clinic') {
-            showToast(`Bem-vindo(a), ${currentUser.name}!`);
+            showToast(`Bem-vindo(a) ao Hemobank Vet, ${currentUser.name}!`);
             switchTab('animals');
         } else {
-            showToast('Login realizado com sucesso!');
+            showToast('Login realizado com sucesso no Hemobank Vet!');
             switchTab('animals');
         }
     } catch (err) {
@@ -125,7 +125,7 @@ async function handleSignup(e, roleType) {
             closeModal('signup-modal');
             document.getElementById('signup-form').reset();
             await syncAllDataFromServer();
-            showToast('Conta de tutor criada com sucesso!');
+            showToast('Conta de tutor criada no Hemobank Vet!');
             switchTab('tutor-area');
         } else if (roleType === 'admin') {
             const name = document.getElementById('admin-signup-name').value.trim();
@@ -146,7 +146,7 @@ async function handleSignup(e, roleType) {
             closeModal('admin-signup-modal');
             document.getElementById('admin-signup-form').reset();
             await syncAllDataFromServer();
-            showToast('Cadastro institucional realizado com sucesso!');
+            showToast('Cadastro institucional realizado no Hemobank Vet!');
             switchTab('animals');
         } else if (roleType === 'clinic') {
             const name = document.getElementById('cs-name').value.trim();
@@ -189,7 +189,7 @@ async function handleSignup(e, roleType) {
                 closeModal('clinic-signup-modal');
                 document.getElementById('clinic-signup-form').reset();
                 await syncAllDataFromServer();
-                showToast('Clínica cadastrada e logada com sucesso!');
+                showToast('Clínica cadastrada e logada no Hemobank Vet!');
                 switchTab('animals');
             }
         }
